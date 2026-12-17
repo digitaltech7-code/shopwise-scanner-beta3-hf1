@@ -1,4 +1,4 @@
-# SHOPWISE Scanner — Android Beta 3 source
+# SHOPWISE Scanner — Consolidated Android source
 
 **Display name:** Shopwise  
 **Application ID:** `ng.shopwise.scanner`  
@@ -13,27 +13,22 @@
 
 The uploaded HHT reference APK is a Flutter warehouse application. Its visible workflow concepts, scan feedback and separated warehouse tasks are useful design references. Its proprietary compiled Flutter implementation and its Business Central/Alletec service integrations are not copied into this Java client. SHOPWISE retains its own Perfex Scanner API authentication and data model.
 
-## What this Beta 3 source contains
-- Existing Perfex staff sign-in using `POST /session`.
-- Bearer-token product lookup using `GET /item/{barcode_or_item_code}`.
-- Assigned warehouse stock display.
-- Logout using `POST /logout`.
-- Zebra DataWedge intent receiver.
-- Corrected ScrollView attachment to the Activity content view.
-- Approved SHOPWISE logo as Android launcher icon.
-- Android application display name `Shopwise`.
-- GitHub Actions build that names the output `Shopwise.apk`.
+## Consolidated functionality
+- Existing Shopwise staff authentication through the Scanner API.
+- Inventory Lookup with scan-batch queue and explicit ERP submission.
+- Price Management with required reason and permission-checked update.
+- Stock Count capture and submission to Inventory's existing stock-take records; no stock balance mutation.
+- Receiving Vouchers from approved Store Orders, with authoritative outstanding line selection and Inventory model validation.
+- No audit-trail screen in Android; activity history is displayed inside the ERP web lookup.
+- Zebra DataWedge intent receiver and SHOPWISE launcher branding.
 
-## Important feature status
-This is not yet the complete four-workflow release. The currently installed Scanner API 0.3.1 supports authentication, item lookup, logout and authorised selling-price update. The mobile client still needs the price-edit screen. Stock Count and Receiving Voucher need additional server-side endpoints that use the existing Inventory posting/audit workflows. Those operations must not be simulated by direct stock-table updates.
-
-The previous Beta 2 crash has not been conclusively diagnosed because a device logcat report has not yet been provided. This source corrects a discovered UI container wiring defect, but only a successful run on the Zebra TC21 can confirm startup stability.
+The companion API module is required for the new batch, warehouse, stock-count and receiving endpoints. Install the companion server package before using these workflows.
 
 ## Build with GitHub Actions (no Android Studio required)
 1. Extract this ZIP.
 2. Upload the extracted project contents, including the hidden `.github` folder, to the root of the private GitHub repository `digitaltech7-code/shopwise-inventory-scanner`.
 3. Allow GitHub to update the existing files.
-4. Open **Actions** and run **Build SHOPWISE Scanner APK**.
+4. Open **Actions** and run **Build SHOPWISE Scanner Consolidated Beta 4**.
 5. After success, download artifact **Shopwise-Android-APK**.
 6. Extract it; the APK is named **Shopwise.apk**.
 7. Install on the TC21. The package ID remains `ng.shopwise.scanner` to support in-place updates when the signing certificate matches the installed build.
@@ -48,3 +43,15 @@ Configure a DataWedge profile for the Shopwise app and send scanner output as an
 - Extra key: `com.symbol.datawedge.data_string`
 
 The app also accepts the common `com.symbol.datawedge.data` action.
+
+
+## Beta 3 HF2
+- Removed the word Perfex from the staff sign-in instruction.
+- Improved API response handling: non-JSON responses now display HTTP status, content type and a short sanitized response preview instead of a generic JSONObject conversion exception.
+- Android version: 1.0.0-beta3-hf2 (versionCode 4).
+
+## Consolidated release notes
+- Version `1.0.0-beta4-consolidated` (versionCode 5).
+- Four approved workflows are implemented in the Android client.
+- Scanned lookup items are queued locally and explicitly submitted to the ERP.
+- No audit trail is presented in the mobile app; review activity under Scanner Activity History in the ERP web lookup.

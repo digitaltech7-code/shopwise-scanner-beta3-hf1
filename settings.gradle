@@ -17,5 +17,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = 'SHOPWISE_Inventory_Scanner_Beta_3'
+rootProject.name = 'SHOPWISE_Inventory_Scanner_Beta_4_Consolidated'
 include ':app'

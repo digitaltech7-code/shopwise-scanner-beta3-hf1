@@ -1,32 +1,27 @@
-# SHOPWISE Scanner Beta 3 — implementation and release status
+# Implementation status – Consolidated Beta 4
 
-Target device: Zebra TC21 / Android 11 / DataWedge 11.3.28  
-Application ID: `ng.shopwise.scanner`  
-Display name: `Shopwise`  
-Version: `1.0.0-beta3`
+## Mobile workflows included in this source
+- Staff login/logout through SHOPWISE Scanner API.
+- Inventory lookup by barcode or item code.
+- Price Management with reason and API-side permission enforcement.
+- Stock Count capture and submission.
+- Receiving Voucher creation against an eligible Store Order using the existing Inventory receiving model.
+- Multi-item scan queues and submission feedback.
 
-## Confirmed client capabilities in this source
-- Perfex staff authentication through the existing SHOPWISE Scanner API (`POST /session`).
-- Bearer-token product lookup (`GET /item/{barcode_or_item_code}`).
-- Product details and assigned-warehouse balances from the API response.
-- Logout (`POST /logout`).
-- Zebra DataWedge intent receiver for `ng.shopwise.scanner.SCAN` and `com.symbol.datawedge.data`.
-- App display name and launcher icons using the user-approved SHOPWISE logo.
-- Scroll container is now correctly installed as the Activity content view. The previous code constructed a ScrollView but displayed only its child LinearLayout.
+## Audit/history placement
+There is intentionally no audit-trail screen in the Android application. Scanner activity and submitted scan details are exposed in the ERP Scanner Web Lookup/dashboard.
 
-## First-release scope approved by user
-1. Inventory Lookup.
-2. Price Management.
-3. Stock Count.
-4. Receiving Vouchers.
+## Important behavior
+- Stock Count submission records counted quantities as pending stock-take data. It does not directly update on-hand inventory balances.
+- Receiving uses the existing Inventory `add_goods_receipt()` model workflow.
+- Price update changes selling price only.
+- API permission checks remain authoritative; hiding a control in the app is not treated as security.
 
-## Important API dependency / incomplete functionality
-The currently installed server API 0.3.1 supports session, me, logout, item lookup and authorised selling-price update. The Android Beta 2 source did not implement the price-update screen. The server API does not yet expose the complete stock-count session/submission and Receiving Voucher selection/line-quantity/posting workflows required for the approved scope.
-
-Therefore this Beta 3 source is a corrected, branded client foundation, not yet a complete operational implementation of all four workflows. Do not represent stock count or receiving as live until their server endpoints and audit-safe posting paths are implemented and tested. Do not directly update Inventory stock tables from the Android client.
-
-## Known diagnostic limitation
-The user's Beta 2 app crashes on launch on the TC21. No Android logcat crash report has yet been supplied. The source review identified and corrected a ScrollView/content-view wiring defect, but that defect alone is not proven to be the cause of the startup crash. A successful cloud compilation does not prove runtime stability. Capture `adb logcat` from the physical TC21 before treating the crash as conclusively fixed.
-
-## Build output
-GitHub Actions produces `Shopwise.apk` in the `Shopwise-Android-APK` artifact. Package ID remains `ng.shopwise.scanner` so Android can treat it as an update when signing keys match. This is a debug build for controlled testing, not a production-signed release.
+## Validation still required
+- Android cloud compilation and APK installation on Zebra TC21.
+- Live API login with an ordinary staff account and an administrator account.
+- DataWedge barcode delivery on TC21 with DataWedge 11.3.28.
+- Price update permission allow/deny cases.
+- Stock count submission and Inventory-side review/approval.
+- Receiving voucher creation, source Store Order relationship, accepted quantity and approval flow.
+- Confirmation that scanner activity appears in ERP Web Lookup/dashboard.
